@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Sfiso Quiz Page 🌟</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <style>
+    body {font-family: Arial, sans-serif; margin:0; padding:0; background: linear-gradient(to right, #ffecd2, #fcb69f); color:#333;}
+    header {background: linear-gradient(90deg, #4CAF50, #2e7d32); color:white; padding:30px; text-align:center;}
+    section {padding:20px; max-width:900px; margin:auto;}
+    section img {max-width:100%; border-radius:10px; margin:15px 0;}
+    button {background:#ff5722; color:white; border:none; padding:12px 25px; margin-top:10px; cursor:pointer; font-size:16px; border-radius:5px;}
+    button:hover {background:#e64a19;}
+    #quiz {background:#fff3cd; padding:20px; border-radius:10px;}
+    #result {background:#d4edda; padding:15px; margin-top:20px; border-radius:10px;}
+  </style>
+  <script>
+    function checkQuiz() {
+      let score = 0;
+      let total = 10;
+      let answers = ["b","a","c","b","a","c","b","a","c","b"];
+      for(let i=1; i<=total; i++){
+        let q = document.querySelector('input[name="q'+i+'"]:checked');
+        if(q && q.value === answers[i-1]) score++;
+      }
+      let result = document.getElementById("result");
+      result.innerHTML = "You scored " + score + " out of " + total + "!<br>";
+      if(score === total){
+        result.innerHTML += "🎉 Perfect! You’re amazing!";
+      } else {
+        result.innerHTML += "✅ Review the corrections below and try again!";
+      }
+      let corrections = "<h3>Corrections:</h3><ul>";
+      corrections += "<li>Q1: Artificial Intelligence</li>";
+      corrections += "<li>Q2: Python</li>";
+      corrections += "<li>Q3: 🤖 Robot</li>";
+      corrections += "<li>Q4: Microsoft</li>";
+      corrections += "<li>Q5: Building websites</li>";
+      corrections += "<li>Q6: 🤖 Robot</li>";
+      corrections += "<li>Q7: Styling websites</li>";
+      corrections += "<li>Q8: Data</li>";
+      corrections += "<li>Q9: Machine Learning</li>";
+      corrections += "<li>Q10: Cloud</li>";
+      corrections += "</ul><p>💡 Don’t give up — come back again and beat your score!</p>";
+      result.innerHTML += corrections;
+    }
+  </script>
+</head>
+<body>
+  <header>
+    <h1>📝 Sfiso’s Quiz Page 🌟</h1>
+    <p>Test your knowledge and see Sfiso in action 📸</p>
+  </header>
+
+  <section>
+    <h2>📸 My Photos</h2>
+    <img src="sfiso1.jpg" alt="Sfiso smiling">
+    <img src="sfiso2.jpg" alt="Sfiso working on AI project">
+    <img src="sfiso3.jpg" alt="Sfiso with friends">
+  </section>
+
+  <section id="quiz">
+    <h2>📝 Knowledge Quiz</h2>
+    <form>
+      <p>Q1: What does AI stand for?<br>
+        <input type="radio" name="q1" value="a"> Amazing Ideas<br>
+        <input type="radio" name="q1" value="b"> Artificial Intelligence<br>
+        <input type="radio" name="q1" value="c"> Advanced Internet<br>
+      </p>
+      <p>Q2: Which language is popular for AI?<br>
+        <input type="radio" name="q2" value="a"> Python<br>
+        <input type="radio" name="q2" value="b"> Spanish<br>
+        <input type="radio" name="q2" value="c"> HTML<br>
+      </p>
+      <p>Q3: What symbol is often used for AI?<br>
+        <input type="radio" name="q3" value="a"> 🌍 Globe<br>
+        <input type="radio" name="q3" value="b"> 📚 Book<br>
+        <input type="radio" name="q3" value="c"> 🤖 Robot<br>
+      </p>
+      <p>Q4: Which company created Copilot?<br>
+        <input type="radio" name="q4" value="a"> Google<br>
+        <input type="radio" name="q4" value="b"> Microsoft<br>
+        <input type="radio" name="q4" value="c"> Apple<br>
+      </p>
+      <p>Q5: What is HTML used for?<br>
+        <input type="radio" name="q5" value="a"> Building websites<br>
+        <input type="radio" name="q5" value="b"> Cooking recipes<br>
+        <input type="radio" name="q5" value="c"> Driving cars<br>
+      </p>
+      <p>Q6: Which emoji represents AI best?<br>
+        <input type="radio" name="q6" value="a"> 🐱 Cat<br>
+        <input type="radio" name="q6" value="b"> 🌳 Tree<br>
+        <input type="radio" name="q6" value="c"> 🤖 Robot<br>
+      </p>
+      <p>Q7: What is CSS used for?<br>
+        <input type="radio" name="q7" value="a"> Cooking<br>
+        <input type="radio" name="q7" value="b"> Styling websites<br>
+        <input type="radio" name="q7" value="c"> Driving<br>
+      </p>
+      <p>Q8: What does AI learn from?<br>
+        <input type="radio" name="q8" value="a"> Data<br>
+        <input type="radio" name="q8" value="b"> Dreams<br>
+        <input type="radio" name="q8" value="c"> Magic<br>
+      </p>
+      <p>Q9: Which is a branch of AI?<br>
+        <input type="radio" name="q9" value="a"> Gardening<br>
+        <input type="radio" name="q9" value="b"> Cooking<br>
+        <input type="radio" name="q9" value="c"> Machine Learning<br>
+      </p>
+      <p>Q10: Which technology helps AI scale?<br>
+        <input type="radio" name="q10" value="a"> Bicycle<br>
+        <input type="radio" name="q10" value="b"> Cloud<br>
+        <input type="radio" name="q10" value="c"> Chalkboard<br>
+      </p>
+      <button type="button" onclick="checkQuiz()">Submit Quiz</button>
+    </form>
+    <div id="result"></div>
+  </section>
+</body>
+</html>
